@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김아인 - 방학보내기 빙고판</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&family=Gaegu:wght@400;700&display=swap');
+
+        :root {
+            --pop-yellow: #FFD93D;
+            --pop-pink: #FF6B6B;
+            --pop-blue: #4D96FF;
+            --pop-purple: #ab5df8;
+            --main-border: #222222;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* A4 규격 설정 */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+            position: relative;
+        }
+
+        @media print {
+            body { background: none; }
+            .page { box-shadow: none; border: none; margin: 0; }
+        }
+
+        /* 헤더 섹션 */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border: 3px solid var(--main-border);
+            padding: 20px;
+            background-color: var(--pop-yellow);
+            box-shadow: 8px 8px 0px var(--main-border);
+        }
+
+        .season-title {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 3rem;
+            color: var(--main-border);
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .player-info {
+            font-family: 'Gaegu', cursive;
+            font-size: 1.5rem;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        /* 빙고판 섹션 */
+        .bingo-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+            flex-grow: 1;
+        }
+
+        .bingo-cell {
+            aspect-ratio: 1 / 1;
+            border: 3px solid var(--main-border);
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            word-break: keep-all;
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.05);
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        /* 팝아트 스타일 강조 */
+        .bingo-cell:nth-child(even) { background-color: #fafafa; }
+        
+        /* 중앙 Key Goal 강조 */
+        .bingo-cell.center-goal {
+            background-color: var(--pop-purple);
+            color: white;
+            font-size: 2rem;
+            font-family: 'Black Han Sans', sans-serif;
+            box-shadow: 8px 8px 0px var(--main-border);
+            z-index: 10;
+        }
+
+        .center-goal::before {
+            content: '★';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            color: var(--pop-yellow);
+        }
+
+        .center-goal::after {
+            content: '★';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            color: var(--pop-yellow);
+        }
+
+        /* 푸터 섹션 */
+        footer {
+            margin-top: 30px;
+            border-top: 3px dashed var(--main-border);
+            padding-top: 30px;
+        }
+
+        .reward-box {
+            background: var(--pop-pink);
+            color: white;
+            padding: 20px;
+            border: 3px solid var(--main-border);
+            box-shadow: 8px 8px 0px var(--pop-blue);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .reward-title {
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .reward-content {
+            font-family: 'Black Han Sans', sans-serif;
+            font-size: 2rem;
+        }
+
+        .vow-area {
+            font-family: 'Gaegu', cursive;
+            font-size: 1.3rem;
+            color: #555;
+            text-align: right;
+            padding-right: 20px;
+        }
+
+        .stamp-circle {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            border: 2px double var(--pop-pink);
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-left: 10px;
+            line-height: 80px;
+            text-align: center;
+            color: var(--pop-pink);
+            transform: rotate(-15deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <header>
+            <h1 class="season-title">O   방학보내기   O</h1>
+            <div class="player-info">플레이어: <strong>김아인</strong> | 2026 Winter Season</div>
+        </header>
+
+        <main class="bingo-board">
+            <div class="bingo-cell">영어 중학 공부</div>
+            <div class="bingo-cell">수학 중학 공부</div>
+            <div class="bingo-cell">국어 중학 공부</div>
+
+            <div class="bingo-cell">국어 고등 공부</div>
+            <div class="bingo-cell center-goal">공부하기</div>
+            <div class="bingo-cell">문학 책읽기</div>
+
+            <div class="bingo-cell">공통과학 공부</div>
+            <div class="bingo-cell">하루 동안 핸드폰<br>안 쓰고 생활하기</div>
+            <div class="bingo-cell">역사 책읽기^^</div>
+        </main>
+
+        <footer>
+            <div class="reward-box">
+                <span class="reward-title">BINGO REWARD</span>
+                <div class="reward-content">🎁 완료 보상: 쉬는시간</div>
+            </div>
+            
+            <div class="vow-area">
+                위 목표를 성실히 이행할 것을 약속합니다.
+                <br>
+                2026년 ___월 ___일 (서명)
+                <div class="stamp-circle">인</div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
